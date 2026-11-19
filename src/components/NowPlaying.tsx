@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import type { Track, RepeatMode } from '../types/player';
 import { formatTime } from '../utils/formatTime';
 
@@ -37,9 +37,24 @@ export const NowPlaying: React.FC<NowPlayingProps> = ({
   onToggleRepeatMode,
   onRetry,
 }) => {
+  // ドラッグ中は timeupdate による値の上書きを防ぐため、操作中フラグを管理
+  const isSeeking = useRef(false);
+  const seekValueRef = useRef<number>(currentTime);
+
+  const handleSeekStart = () => {
+    isSeeking.current = true;
+  };
+
   const handleSeekChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newTime = parseFloat(e.target.value);
-    onSeek(newTime);
+    seekValueRef.current = parseFloat(e.target.value);
+    // Android でのリアルタイムフィードバックのために即時反映
+    onSeek(seekValueRef.current);
+  };
+
+  // PointerUp / TouchEnd で確実にシークを確定させる（Android Chrome 対策）
+  const handleSeekCommit = () => {
+    isSeeking.current = false;
+    onSeek(seekValueRef.current);
   };
 
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
@@ -81,12 +96,15 @@ export const NowPlaying: React.FC<NowPlayingProps> = ({
             max={duration || 100}
             step={0.5}
             value={currentTime}
-            onChange={handleSeekChange}
             className="seekbar-input"
             aria-label="再生位置"
             style={{
               background: `linear-gradient(to right, var(--color-primary) ${progressPercent}%, var(--color-seekbar-bg) ${progressPercent}%)`,
             }}
+            onChange={handleSeekChange}
+            onPointerDown={handleSeekStart}
+            onPointerUp={handleSeekCommit}
+            onTouchEnd={handleSeekCommit}
           />
         </div>
       </div>
@@ -95,7 +113,6 @@ export const NowPlaying: React.FC<NowPlayingProps> = ({
       <div className="controls-area">
         {/* メイン再生操作 */}
         <div className="main-playback-controls">
-          {/* 前の曲 */}
           <button
             type="button"
             className="control-btn prev-btn"
@@ -108,7 +125,6 @@ export const NowPlaying: React.FC<NowPlayingProps> = ({
             </svg>
           </button>
 
-          {/* 再生 / 一時停止 */}
           <button
             type="button"
             className={`control-btn play-main-btn ${isPlaying ? 'playing' : ''}`}
@@ -130,7 +146,6 @@ export const NowPlaying: React.FC<NowPlayingProps> = ({
             )}
           </button>
 
-          {/* 次の曲 */}
           <button
             type="button"
             className="control-btn next-btn"
@@ -144,17 +159,12 @@ export const NowPlaying: React.FC<NowPlayingProps> = ({
           </button>
         </div>
 
-        {/* サブ操作（リピート切り替え） */}
+        {/* リピートモードボタン */}
         <div className="sub-controls">
           <button
             type="button"
             className={`control-btn mode-btn ${repeatMode === 'single' ? 'active' : ''}`}
             onClick={onToggleRepeatMode}
-            title={
-              repeatMode === 'single'
-                ? '単曲リピート中（タップで全曲リピートへ）'
-                : '全曲リピート中（タップで単曲リピートへ）'
-            }
             aria-label={
               repeatMode === 'single'
                 ? '単曲リピート中。全曲リピートへ切り替える'
@@ -171,11 +181,9 @@ export const NowPlaying: React.FC<NowPlayingProps> = ({
         </div>
       </div>
 
-      {/* iPad・スマホ向け音量注記 */}
+      {/* 音量注記 */}
       <div className="ipad-volume-note">
-        <span className="volume-icon" aria-hidden="true">
-          🔊
-        </span>
+        <span className="volume-icon" aria-hidden="true">🔊</span>
         <span>音量は端末本体の音量ボタンで調整してください</span>
       </div>
     </div>
