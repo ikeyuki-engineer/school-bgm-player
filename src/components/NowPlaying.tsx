@@ -91,87 +91,92 @@ export const NowPlaying: React.FC<NowPlayingProps> = ({
         </div>
       </div>
 
-      {/* コントロールボタン群 */}
-      <div className="controls-container">
-        {/* リピートモードボタン */}
-        <button
-          type="button"
-          className={`control-btn mode-btn ${repeatMode === 'single' ? 'active' : ''}`}
-          onClick={onToggleRepeatMode}
-          title={
-            repeatMode === 'single'
-              ? '単曲リピート中（タップで全曲リピートへ）'
-              : '全曲リピート中（タップで単曲リピートへ）'
-          }
-          aria-label={
-            repeatMode === 'single'
-              ? '単曲リピート中。全曲リピートへ切り替える'
-              : '全曲リピート中。単曲リピートへ切り替える'
-          }
-        >
-          <span className="mode-icon" aria-hidden="true">
-            {repeatMode === 'single' ? '🔂' : '🔁'}
-          </span>
-          <span className="mode-label">
-            {repeatMode === 'single' ? '1曲リピート' : '全曲リピート'}
-          </span>
-        </button>
-
-        {/* 前の曲 */}
-        <button
-          type="button"
-          className="control-btn prev-btn"
-          onClick={onPrevTrack}
-          title="前の曲へ"
-          aria-label="前の曲へ"
-        >
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
-            <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
-          </svg>
-        </button>
-
-        {/* 再生 / 一時停止 */}
-        <button
-          type="button"
-          className={`control-btn play-main-btn ${isPlaying ? 'playing' : ''}`}
-          onClick={onTogglePlay}
-          disabled={isLoading}
-          title={isPlaying ? '一時停止' : '再生'}
-          aria-label={isPlaying ? '一時停止' : '再生'}
-        >
-          {isLoading ? (
-            <span className="spinner" aria-hidden="true"></span>
-          ) : isPlaying ? (
-            <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true">
-              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+      {/* コントロールエリア */}
+      <div className="controls-area">
+        {/* メイン再生操作 */}
+        <div className="main-playback-controls">
+          {/* 前の曲 */}
+          <button
+            type="button"
+            className="control-btn prev-btn"
+            onClick={onPrevTrack}
+            title="前の曲へ"
+            aria-label="前の曲へ"
+          >
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
             </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          )}
-        </button>
+          </button>
 
-        {/* 次の曲 */}
-        <button
-          type="button"
-          className="control-btn next-btn"
-          onClick={onNextTrack}
-          title="次の曲へ"
-          aria-label="次の曲へ"
-        >
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
-            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
-          </svg>
-        </button>
+          {/* 再生 / 一時停止 */}
+          <button
+            type="button"
+            className={`control-btn play-main-btn ${isPlaying ? 'playing' : ''}`}
+            onClick={onTogglePlay}
+            disabled={isLoading}
+            title={isPlaying ? '一時停止' : '再生'}
+            aria-label={isPlaying ? '一時停止' : '再生'}
+          >
+            {isLoading ? (
+              <span className="spinner" aria-hidden="true"></span>
+            ) : isPlaying ? (
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            )}
+          </button>
+
+          {/* 次の曲 */}
+          <button
+            type="button"
+            className="control-btn next-btn"
+            onClick={onNextTrack}
+            title="次の曲へ"
+            aria-label="次の曲へ"
+          >
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+            </svg>
+          </button>
+        </div>
+
+        {/* サブ操作（リピート切り替え） */}
+        <div className="sub-controls">
+          <button
+            type="button"
+            className={`control-btn mode-btn ${repeatMode === 'single' ? 'active' : ''}`}
+            onClick={onToggleRepeatMode}
+            title={
+              repeatMode === 'single'
+                ? '単曲リピート中（タップで全曲リピートへ）'
+                : '全曲リピート中（タップで単曲リピートへ）'
+            }
+            aria-label={
+              repeatMode === 'single'
+                ? '単曲リピート中。全曲リピートへ切り替える'
+                : '全曲リピート中。単曲リピートへ切り替える'
+            }
+          >
+            <span className="mode-icon" aria-hidden="true">
+              {repeatMode === 'single' ? '🔂' : '🔁'}
+            </span>
+            <span className="mode-label">
+              {repeatMode === 'single' ? '1曲リピート' : '全曲リピート'}
+            </span>
+          </button>
+        </div>
       </div>
 
-      {/* iPad向け音量注記 */}
+      {/* iPad・スマホ向け音量注記 */}
       <div className="ipad-volume-note">
         <span className="volume-icon" aria-hidden="true">
           🔊
         </span>
-        <span>音量は iPad 本体の音量ボタンで調整してください</span>
+        <span>音量は端末本体の音量ボタンで調整してください</span>
       </div>
     </div>
   );
