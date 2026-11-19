@@ -5,11 +5,23 @@ iPadのSafariからのアクセス・操作を最優先に設計されていま�
 
 ---
 
+## 🌐 本番公開URL & QRコード
+
+- **本番URL**: **[https://school-bgm-player.pages.dev/](https://school-bgm-player.pages.dev/)**
+
+iPadやスマートフォンのカメラで以下のQRコードを読み取ると、直接プレイヤーにアクセスできます。
+
+<p align="center">
+  <img src="docs/qr-code.png" width="220" alt="教室BGMプレイヤー QRコード" />
+</p>
+
+---
+
 ## 🎵 主な特徴
 
 - **直感的で落ち着いたUI**: 保護者やスタッフが見ても違和感のない、シンプルで視認性の高いデザイン
-- **iPad最適化**: 指で押しやすい大型タッチターゲット、縦向き・横向き両対応のレスポンシブ設計
-- **画面スリープ防止**: 再生中は Screen Wake Lock API により iPad の画面自動消灯を防止
+- **iPad・スマホ両対応**: 指で押しやすい大型タッチターゲット、画面幅に合わせたレスポンシブ設計
+- **画面スリープ防止**: 再生中は Screen Wake Lock API により端末の画面自動消灯を防止
 - **リピート機能**: 全曲リピート（初期設定）および単曲リピートに対応
 - **設定の永続化**: 最後に選択した楽曲とリピートモードを `localStorage` に自動保存・次回アクセス時に復元（※自動再生は行いません）
 - **安定した再生制御**: 連続操作時でも競合しない HTML Audio API 設計、ローディング表示、エラー通知・再試行機能
@@ -72,6 +84,8 @@ npm run preview
 
 ```text
 school-bgm-player/
+├── docs/
+│   └── qr-code.png         # README用アクセスQRコード
 ├── public/
 │   ├── audio/              # 圧縮済みBGM音源（全6曲）
 │   └── favicon.svg
